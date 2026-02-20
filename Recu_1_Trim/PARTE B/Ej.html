@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <form id="formulario" action="procesar.php" method="post">
+
+        <select id="coches">
+            <option value="Select">-Select-</option>
+            <option value="Opel">Opel</option>
+            <option value="Renault">Renault</option>
+            <option value="Kia">Kia</option>
+        </select>
+        <br>
+
+        <p>¿Quieres informacion sobre algun modelo?</p>
+        <input type="checkbox" id="checkCoches" name="checkCoches">
+
+        <div id="modeloDiv"></div>
+        <div id="correoDiv"></div>
+        <br>
+
+        <p>Introduce tu clave de envio:</p>
+        <input type="text" id="claveEnvio" name="claveEnvio">
+        <br><br>
+
+        <button id="boton">Enviar</button>
+
+    </form>
+
+    <script src="Ej.js"></script>
+
+</body>
+
+</html>

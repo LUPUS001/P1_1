@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Parte A - Ejercicio 1</h3>
+    <div id="contenedor-clave">
+        <button id="btn-crear">Introducir Clave</button>
+    </div>
+
+    <script>
+        document.getElementById("btn-crear").addEventListener("click", function() {
+            const contenedor = document.getElementById("contenedor-clave");
+            
+            // Evitamos crear el input múltiples veces si ya existe
+            if (document.getElementById("input-clave")) return;
+
+            // 1. Crear dinámicamente el campo y un botón de validar
+            const input = document.createElement("input");
+            input.type = "text";
+            input.id = "input-clave";
+            input.placeholder = "Ej: A444";
+            
+            const btnValidar = document.createElement("button");
+            btnValidar.textContent = "Validar";
+            
+            // Añadimos al DOM
+            contenedor.appendChild(document.createElement("br")); // Salto de línea estético
+            contenedor.appendChild(input);
+            contenedor.appendChild(btnValidar);
+
+            // 2. Lógica de validación
+            btnValidar.addEventListener("click", function() {
+                const valor = input.value;
+                // Explicación Regex: ^ (inicio), [A-Z] (una mayúscula), [0-9]{3} (3 dígitos), $ (fin)
+                const patron = /^[A-Z][0-9]{3}$/;
+
+                if (patron.test(valor)) {
+                    alert("¡La clave es correcta!");
+                } else {
+                    alert("Clave incorrecta. Formato: Letra Mayúscula + 3 Números.");
+                    input.value = ""; // Borrar
+                    input.focus();    // Dar foco de nuevo
+                }
+            });
+        });
+    </script>
+    
+</body>
+<!--Enunciado
+Inicialmente crea un formulairo con un boton para validar una clave,
+después debes crear dinámicamente un campo para introducirla.
+La clave debe adaptarse a la plantilla siguiente:
+letra mayuscula y 3 numeros. (ej: A444 -> valida, a444 -> invalida, A44 ->invalida).
+Si la clave no es correcta le daremos de nuevo foco al campo y la borraremos para
+volver a introducirla, si es correcta debe salir un mensaje indicando que la clave
+es correcta.-->
+</html>
+
+
+

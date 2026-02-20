@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Concesionario</title>
+</head>
+<body>
+    <form id="formulario">
+        <select id="coches" onchange="comprobarOferta()">
+            <option value="Select">-Selecciona una marca-</option>
+            <option value="Opel">Opel</option>
+            <option value="Renault">Renault</option>
+            <option value="Kia">Kia</option>
+        </select>
+        <br><br>
+
+        <p>¿Quieres información sobre algún modelo?</p>
+        <input type="checkbox" id="checkCoches" onchange="mostrarCampos()">
+
+        <div id="modeloDiv"></div>
+        <div id="correoDiv"></div>
+        <br>
+
+        <p>Introduce tu clave de envío (Ej: A123b):</p>
+        <input type="text" id="claveEnvio">
+        <br><br>
+
+        <input type="button" value="Enviar" onclick="validarEnvio()">
+    </form>
+
+    <script src="Ej.js"></script>
+</body>
+</html>

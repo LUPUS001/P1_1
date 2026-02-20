@@ -1,0 +1,71 @@
+<h3>Parte B - Menú Navideño</h3>
+<form id="formulario-menu">
+    <fieldset>
+        <legend>Entrantes (5€ c/u)</legend>
+        <label><input type="checkbox" name="entrante" value="Gambas"> Gambas</label><br>
+        <label><input type="checkbox" name="entrante" value="Jamón"> Jamón</label>
+    </fieldset>
+
+    <fieldset>
+        <legend>Segundo Plato (10€)</legend>
+        <label><input type="radio" name="segundo" value="Pavo"> Pavo Relleno</label><br>
+        <label><input type="radio" name="segundo" value="Besugo"> Besugo al Horno</label>
+    </fieldset>
+
+    <p><strong>Postre:</strong> Tronco de Navidad (Incluido +5€)</p>
+
+    <button type="button" id="btn-calcular">Calcular Precio</button>
+    <button type="button" id="btn-nuevo">Nuevo Menú</button>
+</form>
+
+<script>
+    // --- Lógica del Enunciado 1 y 2 ---
+    
+    document.getElementById("btn-calcular").addEventListener("click", function() {
+        // 1. Obtener Entrantes seleccionados
+        const entrantesSeleccionados = document.querySelectorAll('input[name="entrante"]:checked');
+        let numEntrantes = entrantesSeleccionados.length;
+        let nombresEntrantes = [];
+        
+        // Recorremos para sacar los nombres (para el alert de la parte 2)
+        entrantesSeleccionados.forEach(e => nombresEntrantes.push(e.value));
+        
+        // 2. Obtener Segundo Plato
+        const segundoSeleccionado = document.querySelector('input[name="segundo"]:checked');
+        
+        // Validación básica: El usuario debe elegir un segundo plato obligatoriamente
+        if (!segundoSeleccionado) {
+            alert("Por favor, selecciona un segundo plato.");
+            return;
+        }
+        
+        let nombreSegundo = segundoSeleccionado.value;
+
+        // 3. Cálculos
+        const precioEntrantes = numEntrantes * 5;
+        const precioSegundo = 10;
+        const precioPostre = 5;
+        const precioTotal = precioEntrantes + precioSegundo + precioPostre;
+
+        // 4. Construir el mensaje (Enunciado 2)
+        let mensaje = "RESUMEN DEL MENÚ:\n";
+        mensaje += "------------------\n";
+        
+        // Condicional ternario para mostrar "Ninguno" si no hay entrantes
+        let textoEntrantes = numEntrantes > 0 ? nombresEntrantes.join(", ") : "Ninguno";
+        
+        mensaje += `Entrantes (${numEntrantes}): ${textoEntrantes}\n`;
+        mensaje += `Segundo Plato: ${nombreSegundo}\n`;
+        mensaje += `Postre: Tronco de Navidad\n`;
+        mensaje += "------------------\n";
+        mensaje += `PRECIO TOTAL: ${precioTotal} Euros`;
+
+        alert(mensaje);
+    });
+
+    // --- Lógica del Enunciado 2 (Botón Nuevo Menú) ---
+    document.getElementById("btn-nuevo").addEventListener("click", function() {
+        // .reset() devuelve el formulario a su estado inicial
+        document.getElementById("formulario-menu").reset();
+    });
+</script>

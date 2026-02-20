@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Variación - Agencia de Viajes</title>
+</head>
+<body>
+    <h1>Reserva tu Viaje</h1>
+
+    <form id="formViajes">
+        <h3>1. Selecciona el Destino (Obligatorio)</h3>
+        <select id="destinoViaje">
+            <option value="">-- Elige un destino --</option>
+            <option value="150">París (150€)</option>
+            <option value="200">Roma (200€)</option>
+            <option value="300">Londres (300€)</option>
+        </select>
+
+        <h3>2. Extras (Checkbox - 50€ cada uno)</h3>
+        <input type="checkbox" name="extra" value="Seguro"> Seguro de cancelación<br>
+        <input type="checkbox" name="extra" value="Maleta"> Maleta facturada<br>
+        <input type="checkbox" name="extra" value="Traslado"> Traslado al hotel<br>
+
+        <br><br>
+        <input type="button" value="Calcular Presupuesto" onclick="calcularViaje()">
+        <input type="button" value="Borrar Datos" onclick="document.getElementById('formViajes').reset()">
+    </form>
+
+    <script src="./Viajes.js"></script>
+</body>
+</html>

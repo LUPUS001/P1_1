@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Examen - Menú (Versión Radio)</title>
+</head>
+<body>
+    <h1>Selección de Menú Navideño</h1>
+
+    <form id="formMenu">
+        <h3>Entrante (Elige uno - 5 Euros)</h3>
+        <input type="radio" name="entrante" value="Gambas"> Gambas<br>
+        <input type="radio" name="entrante" value="Jamón"> Jamón<br>
+        <input type="radio" name="entrante" value="Queso"> Queso<br>
+
+        <h3>Segundo Plato (10 Euros)</h3>
+        <input type="radio" name="segundo" value="Pavo"> Pavo<br>
+        <input type="radio" name="segundo" value="Besugo"> Besugo<br>
+
+        <h3>Postre</h3>
+        <p>Postre de la casa (Suplemento de 5 Euros)</p>
+
+        <br>
+        <input type="button" value="Calcular Precio" onclick="calcularTotal()">
+        <input type="button" value="Nuevo Menú" onclick="borrarTodo()">
+    </form>
+
+    <script src="./Menu.js"></script>
+</body>
+</html>

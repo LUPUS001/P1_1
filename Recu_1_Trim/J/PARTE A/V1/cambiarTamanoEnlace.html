@@ -1,0 +1,24 @@
+<h3>Parte A - Ejercicio 2</h3>
+<p>Este es el <a href="#" id="enlace-maestro">Primer Enlace (Controlador)</a>.</p>
+<p>Aquí tenemos otro <a href="#">Segundo Enlace</a> de prueba.</p>
+<p>Y finalmente un <a href="#">Tercer Enlace</a>.</p>
+
+<script>
+    const primerEnlace = document.getElementById("enlace-maestro");
+    // Seleccionamos TODOS los enlaces de la página (o de una sección específica)
+    const todosLosEnlaces = document.querySelectorAll("a");
+
+    // Evento al pasar el ratón (mouseover)
+    primerEnlace.addEventListener("mouseover", function() {
+        todosLosEnlaces.forEach(enlace => {
+            enlace.style.fontSize = "20pt";
+        });
+    });
+
+    // Evento al salir el ratón (mouseout)
+    primerEnlace.addEventListener("mouseout", function() {
+        todosLosEnlaces.forEach(enlace => {
+            enlace.style.fontSize = "12pt"; // Tamaño original
+        });
+    });
+</script>

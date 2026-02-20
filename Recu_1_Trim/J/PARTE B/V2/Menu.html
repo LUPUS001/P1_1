@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Examen Parte B - Menú</title>
+</head>
+<body>
+    <h1>Selección de Menú Navideño</h1>
+
+    <form id="formMenu">
+        <h3>Entrantes (5 Euros c/u)</h3>
+        <input type="checkbox" name="entrante" value="Gambas"> Gambas<br>
+        <input type="checkbox" name="entrante" value="Jamón"> Jamón<br>
+        <input type="checkbox" name="entrante" value="Queso"> Queso<br>
+
+        <h3>Segundo Plato (10 Euros)</h3>
+        <input type="radio" name="segundo" value="Pavo"> Pavo<br>
+        <input type="radio" name="segundo" value="Besugo"> Besugo<br>
+
+        <h3>Postre</h3>
+        <p>Postre de la casa (Suplemento de 5 Euros, obligatorio)</p>
+
+        <br>
+        <input type="button" value="Calcular Precio" onclick="calcularTotal()">
+        <input type="button" value="Nuevo Menú" onclick="borrarTodo()">
+    </form>
+
+    <script src="./Menu.js"></script>
+</body>
+</html>
+
+<!--
+Enunciado
+Crear un formulario para seleccionar por web el menu navideño de estas
+proximas fiestas (la parte de envio de datos no esta contemplada en el
+ejercicio)
+Para seleccionar el menu se tendra en cuenta lo siguiente:
+-Entrantes: Se podra seleccionar los entrantes que se deseen, nunguno, uno
+    o los dos. El precio de cada entrante es 5 euros.
+-Segundo Plato: Se seleccionara uno de los dos platos que entran en el menu.
+    El precio del segundo es de 10 euros.
+-Postre: No es seleccionable, el postre de la casa se ofrece con el menu e
+    incrementa el precio en 5 euros.
+
+La primera parte del ejercicio es mostrar mediante un alert el total de entrantes
+seleccionados y el segundo y el precio final del menu (incluido el postre)
+-->
+
+<!--
+//Enunciado
+/*La segunda parte de ejercicio consistira en añadir al alert el nombre
+del plato seleccionado. Tambien añadira un nuevo boton con el texto
+"Nuevo Menu" que borrara todos los datos y te permitira comenzar de nuevo
+la eleccion del Menu sin ningun dato seleccionado.*/
+
+-->
